@@ -1,0 +1,71 @@
+<h1>lhu — Load halfword unsigned</h1>
+
+<p>Load 16 bits of data into register `xd` from an
+address formed by adding `xs1` to a signed offset.
+Zero extend the result.
+</p>
+
+<section>
+  <h2>Synopsis</h2>
+  <pre><code>lhu xd, imm(xs1)</code></pre>
+</section>
+
+<section>
+  <h2>Encoding</h2>
+  <p><strong>Type:</strong> I</p>
+  <div class="encoding">
+    <div class="bitbar">
+      
+      
+        <div class="field var" style="flex: 12">
+          <div class="label">imm</div>
+          <div class="range">bits 31..20</div>
+        </div>
+      
+        <div class="field var" style="flex: 5">
+          <div class="label">xs1</div>
+          <div class="range">bits 19..15</div>
+        </div>
+      
+        <div class="field const" style="flex: 3">
+          <div class="label">funct3=101</div>
+          <div class="range">bits 14..12</div>
+        </div>
+      
+        <div class="field var" style="flex: 5">
+          <div class="label">xd</div>
+          <div class="range">bits 11..7</div>
+        </div>
+      
+        <div class="field const" style="flex: 7">
+          <div class="label">opcode=0000011</div>
+          <div class="range">bits 6..0</div>
+        </div>
+      
+    </div>
+    <div class="bits">
+      
+      <div><strong>funct3</strong>: 101</div>
+      <div><strong>opcode</strong>: 0000011</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Availability</h2>
+  <ul>
+    <li><strong>Extension:</strong> I</li>
+    <li><strong>Base:</strong> RV32 + RV64</li>
+  </ul>
+</section>
+
+<style>
+.encoding { border: 1px solid #ddd; padding: 0.75rem; border-radius: 8px; }
+.bitbar { display: flex; gap: 2px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.field { background: #f5f5f5; border: 1px solid #e0e0e0; border-radius: 4px; padding: 4px 6px; text-align: center; }
+.field.const { background: #eef7ff; border-color: #cfe7ff; }
+.label { font-weight: 600; }
+.range { font-size: 0.8em; color: #555; }
+.bits { margin-top: 0.5rem; color: #333; }
+body { font-family: system-ui, sans-serif; line-height: 1.5; }
+</style>

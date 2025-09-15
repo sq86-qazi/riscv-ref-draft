@@ -1,0 +1,73 @@
+<h1>slliw — Shift left logical immediate word</h1>
+
+<p>Shift the 32-bit value in xs1 left by shamt, and store the sign-extended result in xd</p>
+
+<section>
+  <h2>Synopsis</h2>
+  <pre><code>slliw xd, xs1, shamt</code></pre>
+</section>
+
+<section>
+  <h2>Encoding</h2>
+  <p><strong>Type:</strong> </p>
+  <div class="encoding">
+    <div class="bitbar">
+      
+      
+        <div class="field const" style="flex: 7">
+          <div class="label">funct7=0000000</div>
+          <div class="range">bits 31..25</div>
+        </div>
+      
+        <div class="field var" style="flex: 5">
+          <div class="label">shamt</div>
+          <div class="range">bits 24..20</div>
+        </div>
+      
+        <div class="field var" style="flex: 5">
+          <div class="label">xs1</div>
+          <div class="range">bits 19..15</div>
+        </div>
+      
+        <div class="field const" style="flex: 3">
+          <div class="label">funct3=001</div>
+          <div class="range">bits 14..12</div>
+        </div>
+      
+        <div class="field var" style="flex: 5">
+          <div class="label">xd</div>
+          <div class="range">bits 11..7</div>
+        </div>
+      
+        <div class="field const" style="flex: 7">
+          <div class="label">opcode=0011011</div>
+          <div class="range">bits 6..0</div>
+        </div>
+      
+    </div>
+    <div class="bits">
+      <div><strong>funct7</strong>: 0000000</div>
+      <div><strong>funct3</strong>: 001</div>
+      <div><strong>opcode</strong>: 0011011</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Availability</h2>
+  <ul>
+    <li><strong>Extension:</strong> I</li>
+    <li><strong>Base:</strong> RV64 only</li>
+  </ul>
+</section>
+
+<style>
+.encoding { border: 1px solid #ddd; padding: 0.75rem; border-radius: 8px; }
+.bitbar { display: flex; gap: 2px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.field { background: #f5f5f5; border: 1px solid #e0e0e0; border-radius: 4px; padding: 4px 6px; text-align: center; }
+.field.const { background: #eef7ff; border-color: #cfe7ff; }
+.label { font-weight: 600; }
+.range { font-size: 0.8em; color: #555; }
+.bits { margin-top: 0.5rem; color: #333; }
+body { font-family: system-ui, sans-serif; line-height: 1.5; }
+</style>

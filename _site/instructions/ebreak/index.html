@@ -1,0 +1,70 @@
+<h1>ebreak — Breakpoint exception</h1>
+
+<p>The EBREAK instruction is used by debuggers to cause control to be transferred back to
+a debugging environment. Unless overridden by an external debug environment,
+EBREAK raises a breakpoint exception and performs no other operation.
+
+[NOTE]
+As described in the `C` Standaxd Extension for Compressed Instructions, the `c.ebreak`
+instruction performs the same operation as the EBREAK instruction.
+
+EBREAK causes the receiving privilege mode&#39;s epc register to be set to the address of
+the EBREAK instruction itself, not the address of the following instruction.
+As EBREAK causes a synchronous exception, it is not considered to retire,
+and should not increment the `minstret` CSR.
+</p>
+
+<section>
+  <h2>Synopsis</h2>
+  <pre><code>ebreak</code></pre>
+</section>
+
+<section>
+  <h2>Encoding</h2>
+  <p><strong>Type:</strong> </p>
+  <div class="encoding">
+    <div class="bitbar">
+      
+      
+        <div class="field const" style="flex: 7">
+          <div class="label">funct7=0000000</div>
+          <div class="range">bits 31..25</div>
+        </div>
+      
+        <div class="field const" style="flex: 3">
+          <div class="label">funct3=000</div>
+          <div class="range">bits 14..12</div>
+        </div>
+      
+        <div class="field const" style="flex: 7">
+          <div class="label">opcode=1110011</div>
+          <div class="range">bits 6..0</div>
+        </div>
+      
+    </div>
+    <div class="bits">
+      <div><strong>funct7</strong>: 0000000</div>
+      <div><strong>funct3</strong>: 000</div>
+      <div><strong>opcode</strong>: 1110011</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Availability</h2>
+  <ul>
+    <li><strong>Extension:</strong> I</li>
+    <li><strong>Base:</strong> RV32 + RV64</li>
+  </ul>
+</section>
+
+<style>
+.encoding { border: 1px solid #ddd; padding: 0.75rem; border-radius: 8px; }
+.bitbar { display: flex; gap: 2px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.field { background: #f5f5f5; border: 1px solid #e0e0e0; border-radius: 4px; padding: 4px 6px; text-align: center; }
+.field.const { background: #eef7ff; border-color: #cfe7ff; }
+.label { font-weight: 600; }
+.range { font-size: 0.8em; color: #555; }
+.bits { margin-top: 0.5rem; color: #333; }
+body { font-family: system-ui, sans-serif; line-height: 1.5; }
+</style>
